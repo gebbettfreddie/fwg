@@ -1,37 +1,50 @@
 #!/bin/bash
-# Every evening, from launchd (fyi.fwg.road-to-london): fetch the runs, redraw the road to London on
-# fwg.fyi, and publish it if a run was added. Safe to run by hand: bin/road-daily.sh
+# The evening job behind fwg.fyi's road to London (launchd fyi.fwg.road-to-london, 22:00).
+# README → "The road to London updates itself". Safe to run by hand: bin/road-daily.sh
 #
-# It publishes only on top of a clean main that matches GitHub, so it never sweeps up a hand edit or
-# races another push: otherwise it skips and says why. If any step fails it resets the site to the
-# commit it started from, which undoes only its own changes. It reads Garmin through training-plan's
-# saved session and never signs in.
+# It works in a copy of the site of its own, never in ~/Documents/Dev/fwg-main, so nothing it does
+# can touch an edit there, and a hard reset of its copy at the start of each run clears whatever a
+# killed run left behind.
 set -euo pipefail
 
-SITE="$HOME/Documents/Dev/fwg-main"
 PLAN="$HOME/Documents/Dev/training-plan"
+COPY="$HOME/Library/Application Support/fwg-road-to-london/fwg"
+REMOTE="https://github.com/gebbettfreddie/fwg.git"
 export PATH="$HOME/.local/bin:$HOME/.local/share/mise/shims:/opt/homebrew/bin:/usr/bin:/bin"
 export GIT_TERMINAL_PROMPT=0
 
 echo "== $(date '+%Y-%m-%d %H:%M') road to London"
-cd "$SITE"
 
-skip() { echo "skipped: $1"; exit 0; }
-[ "$(git branch --show-current)" = main ] || skip "the site is not on main"
-[ -z "$(git status --porcelain --untracked-files=no)" ] || skip "the site has changes not yet committed"
+report_failure() {
+  local status=$?
+  [ "$status" -eq 0 ] && return
+  echo "failed (exit $status); the site is unchanged"
+  osascript -e 'display notification "Tonight'"'"'s update did not run. See ~/Library/Logs/fwg-road-to-london.log" with title "Road to London"' > /dev/null 2>&1 || true
+}
+trap report_failure EXIT
+
+[ -d "$COPY/.git" ] || git clone --quiet "$REMOTE" "$COPY"
+cd "$COPY"
+git config core.hooksPath bin/hooks
 git fetch --quiet origin main
-[ "$(git rev-parse HEAD)" = "$(git rev-parse origin/main)" ] || skip "main and GitHub differ"
+git checkout --quiet -B main origin/main
+git reset --quiet --hard origin/main
+git clean --quiet -fd
 
-START="$(git rev-parse HEAD)"
-trap 'echo "failed: the site is back at ${START:0:7}"; git reset --quiet --hard "$START"' ERR
-
-(cd "$PLAN" && uv run --quiet training-plan road --to "$SITE/data/road-to-london.json")
+(cd "$PLAN" && uv run --quiet training-plan road --to "$COPY/data/road-to-london.json")
 node bin/gen.mjs > /dev/null
 node bin/check.mjs > /dev/null
 
-if git diff --quiet -- data/road-to-london.json index.html; then
-  echo "no new runs"
+if [ -z "$(git status --porcelain)" ]; then
+  echo "nothing new"
   exit 0
+fi
+
+unexpected="$(git status --porcelain | grep -v -e ' data/road-to-london.json$' -e ' index.html$' || true)"
+if [ -n "$unexpected" ]; then
+  echo "refusing to publish: more changed than the road"
+  echo "$unexpected"
+  exit 1
 fi
 
 git add data/road-to-london.json index.html

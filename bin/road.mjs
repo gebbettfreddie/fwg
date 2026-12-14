@@ -2,10 +2,8 @@
 import { readFileSync } from "node:fs"
 
 /**
- * The road to London: every run of the marathon plan, and the runs done since it began, as
- * `training-plan road` writes them to data/road-to-london.json each evening (bin/road-daily.sh).
- * The plan and the runs are shown side by side and never matched up: runs seldom land on the
- * plan's own days.
+ * The road to London, as `training-plan road` writes it to data/road-to-london.json. README →
+ * "The road to London updates itself".
  *
  * @typedef {import("./profile.mjs").IsoDate} IsoDate
  * @typedef {{ date: IsoDate, name: string, km: number }} PlannedRun
@@ -45,6 +43,11 @@ const list = (value, field) => {
   return value
 }
 
+/** @param {{ date: IsoDate }[]} runs @param {string} field */
+const inDateOrder = (runs, field) => {
+  if (runs.some((run, i) => i > 0 && run.date < runs[i - 1].date)) throw new RoadInvalid(field, "must be in date order")
+}
+
 export const Road = {
   /**
    * @param {string} [path]
@@ -67,10 +70,17 @@ export const Road = {
       return { date: isoDate(run.date, `planned[${i}].date`), name: run.name, km: distance(run.km, `planned[${i}].km`) }
     })
     const done = list(raw.done, "done").map((run, i) => ({ date: isoDate(run.date, `done[${i}].date`), km: distance(run.km, `done[${i}].km`) }))
+    const start = isoDate(raw.start, "start")
     const race = isoDate(raw.race, "race")
 
+    inDateOrder(planned, "planned")
+    inDateOrder(done, "done")
+    if (planned[0]?.date !== start) throw new RoadInvalid("start", "must be the first planned run's date")
     if (planned.at(-1)?.date !== race) throw new RoadInvalid("race", "must be the last planned run's date")
+    done.forEach((run, i) => {
+      if (run.date < start || run.date > race) throw new RoadInvalid(`done[${i}]`, `must fall between start and race, got ${run.date}`)
+    })
 
-    return { start: isoDate(raw.start, "start"), race, planned, done }
+    return { start, race, planned, done }
   },
 }

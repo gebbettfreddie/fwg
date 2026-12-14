@@ -12,11 +12,14 @@ Two published pages, one set of facts.
 ## The road to London updates itself
 
 Every evening at 22:00 launchd (`~/Library/LaunchAgents/fyi.fwg.road-to-london.plist`) runs
-`bin/road-daily.sh`, which asks `~/Documents/Dev/training-plan` for the plan and the runs Garmin has
-recorded (`training-plan road`, saved session only, never a sign-in), regenerates, checks, and
-commits and pushes only if a run was added. It publishes only on top of a clean `main` that matches
-GitHub and skips, saying why, otherwise; if any step fails it puts the site back as it found it.
-Log: `~/Library/Logs/fwg-road-to-london.log`. Run it by hand the same way: `bin/road-daily.sh`.
+`bin/road-daily.sh`. It asks `~/Documents/Dev/training-plan` for the plan and the runs Garmin has
+recorded (`training-plan road`: the saved session only, never a sign-in), regenerates and checks,
+and commits and pushes only if something changed and only the road's two files changed.
+
+It works in a copy of the site of its own (`~/Library/Application Support/fwg-road-to-london/fwg`),
+reset to GitHub's `main` at the start of every run, so it never touches this folder. Its commits go
+straight to GitHub: **pull before editing here**. A failed run publishes nothing, says why in
+`~/Library/Logs/fwg-road-to-london.log` and shows a notification. Run it by hand the same way.
 
 ## Changing anything factual
 
