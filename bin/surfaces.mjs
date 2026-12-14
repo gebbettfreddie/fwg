@@ -17,9 +17,10 @@ export const Surfaces = {
   /**
    * @param {import("./profile.mjs").ProfileData} profile
    * @param {string} today  injected, so no renderer reads the clock and every run is reproducible
+   * @param {import("./road.mjs").RoadData} road  the marathon plan and the runs done, written each evening
    * @returns {Surface[]}
    */
-  render(profile, today) {
+  render(profile, today, road) {
     return [
       {
         file: "index.html",
@@ -29,7 +30,7 @@ export const Surfaces = {
           contacts: Render.contactButtons(profile.contact),
           links: Render.linkRows(profile.links),
           builds: Render.builds(profile.builds),
-          "race-ticks": Render.raceTicks(profile.races, today),
+          road: Render.roadData(road),
           "race-list": Render.raceList(profile.races, today),
         },
       },

@@ -81,24 +81,19 @@ export const Render = {
   },
 
   /**
-   * TRAINING GROUNDS — the race calendar's ticks, placed by date.
+   * TRAINING GROUNDS — the road to London, handed whole to the page's script, which draws it
+   * against today's date so the TODAY line and the counts stay right between evening updates.
+   * Every "<" is escaped, so nothing in the data can close the script early.
    *
-   * @param {import("./profile.mjs").Race[]} races
-   * @param {string} today
+   * @param {import("./road.mjs").RoadData} road
    * @returns {string}
    */
-  raceTicks(races, today) {
-    return races
-      .map((race) => {
-        const state = Dates.hasPassed(race.date, today) ? " done" : ""
-
-        return `<span class="cp${state}" style="left:${Dates.yearPercent(race.date)}%"></span><!-- ${race.name}, ${Dates.dayMonth(race.date)} -->`
-      })
-      .join("\n")
+  roadData(road) {
+    return `<script type="application/json" id="roadData">${JSON.stringify(road).replace(/</g, "\\u003c")}</script>`
   },
 
   /**
-   * TRAINING GROUNDS — the same races, read as a list.
+   * TRAINING GROUNDS — the races already run, read as a list.
    *
    * @param {import("./profile.mjs").Race[]} races
    * @param {string} today

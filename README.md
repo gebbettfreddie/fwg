@@ -5,9 +5,18 @@ Two published pages, one set of facts.
 | | |
 |---|---|
 | `index.html` | the map — [fwg.fyi](https://fwg.fyi) |
-| `lockin.html` | the 75-to-Hyrox tracker |
 | `data/profile.json` | **the single source of truth** |
+| `data/road-to-london.json` | the marathon plan and the runs done — written every evening by `bin/road-daily.sh`, never by hand |
 | `../fwg-cv/cv.html` | the boring version — **private**, lives in a sibling folder that is never pushed. See [The CV is private](#the-cv-is-private) |
+
+## The road to London updates itself
+
+Every evening at 22:00 launchd (`~/Library/LaunchAgents/fyi.fwg.road-to-london.plist`) runs
+`bin/road-daily.sh`, which asks `~/Documents/Dev/training-plan` for the plan and the runs Garmin has
+recorded (`training-plan road`, saved session only, never a sign-in), regenerates, checks, and
+commits and pushes only if a run was added. It publishes only on top of a clean `main` that matches
+GitHub and skips, saying why, otherwise; if any step fails it puts the site back as it found it.
+Log: `~/Library/Logs/fwg-road-to-london.log`. Run it by hand the same way: `bin/road-daily.sh`.
 
 ## Changing anything factual
 

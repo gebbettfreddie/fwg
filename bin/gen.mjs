@@ -4,6 +4,7 @@ import { existsSync, readFileSync, writeFileSync } from "node:fs"
 import { Homes } from "./home.mjs"
 import { Pdf } from "./pdf.mjs"
 import { Profile } from "./profile.mjs"
+import { Road } from "./road.mjs"
 import { Splice } from "./splice.mjs"
 import { Surfaces } from "./surfaces.mjs"
 
@@ -14,7 +15,7 @@ import { Surfaces } from "./surfaces.mjs"
  */
 
 const TODAY = new Date().toISOString().slice(0, 10)
-const { present } = Surfaces.locate(Surfaces.render(Profile.load(), TODAY))
+const { present } = Surfaces.locate(Surfaces.render(Profile.load(), TODAY, Road.load()))
 
 for (const surface of present) {
   const path = Homes.path(surface)

@@ -137,15 +137,9 @@
     flex:0 0 auto;min-width:76px;font-variant-numeric:tabular-nums}
   .stats3 b{color:var(--ink);font-weight:600}
 
-  /* year tracker (fitness) */
-  .xp{margin-top:18px}
+  /* training grounds: the label row shared by the road */
   .xplabel{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;
     font-size:12px;font-weight:600;letter-spacing:.06em;color:var(--soft);margin-bottom:10px}
-  .yeartrack{height:12px;background:var(--bg);border-radius:999px;position:relative;overflow:visible}
-  .yearfill{height:100%;background:var(--green);border-radius:999px;transition:width 1.2s ease}
-  .cp{position:absolute;top:50%;width:16px;height:16px;margin:-8px 0 0 -8px;border-radius:50%;
-    background:var(--card);border:3px solid var(--orange)}
-  .cp.done{background:var(--green);border-color:var(--green)}
   .races{list-style:none;margin:16px 0 0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:9px 18px}
   @media(max-width:460px){.races{grid-template-columns:1fr}}
   .races li{font-size:13px;font-weight:600;letter-spacing:.03em;line-height:1.6;color:var(--ink);display:flex;align-items:center;gap:9px}
@@ -153,6 +147,32 @@
   .races li.done .dot{background:var(--green)}
   .races li.up .dot{background:var(--orange)}
   .races li .when{color:var(--soft);font-weight:400}
+  /* road to London: every run a bar as tall as its distance; done in green, still to come in orange */
+  .road{margin-top:18px}
+  .roadchart{position:relative;height:96px;margin:24px 2px 0;border-bottom:2px solid var(--line)}
+  .roadchart .bar{position:absolute;bottom:0;width:5px;margin-left:-2.5px;border-radius:3px 3px 0 0}
+  .roadchart .bar.done{background:var(--green)}
+  .roadchart .bar.up{background:rgba(255,130,0,.28);box-shadow:inset 0 2px 0 var(--orange)}
+  .roadchart .bar.race{background:var(--orange);width:9px;margin-left:-4.5px}
+  .roadchart .today{position:absolute;top:-6px;bottom:-2px;border-left:2px dashed var(--ink)}
+  .roadchart .today span{position:absolute;top:-16px;left:-20px;width:40px;text-align:center;font-size:10px;font-weight:700;letter-spacing:.06em;color:var(--ink)}
+  .roadchart .flag{position:absolute;right:12px;top:2px;font-size:11px;font-weight:700;letter-spacing:.04em;color:var(--orange)}
+  .months{position:relative;height:16px;margin:6px 2px 0;font-size:10px;font-weight:600;letter-spacing:.08em;color:var(--soft)}
+  .months span{position:absolute;transform:translateX(-50%)}
+  .roadstats{display:flex;gap:22px;flex-wrap:wrap;margin:14px 0 4px}
+  .roadstats div{font-size:12px;font-weight:600;letter-spacing:.05em;color:var(--soft)}
+  .roadstats b{display:block;font-size:22px;letter-spacing:0;color:var(--ink)}
+  .roadlists{display:grid;grid-template-columns:1fr 1fr;gap:6px 18px;margin-top:12px}
+  @media(max-width:460px){.roadlists{grid-template-columns:1fr}}
+  .roadlists h3{margin:0 0 6px;font-size:11px;font-weight:700;letter-spacing:.08em;color:var(--soft)}
+  .roadlists ul{list-style:none;margin:0;padding:0}
+  .roadlists li{font-size:13px;font-weight:600;letter-spacing:.03em;line-height:1.7;color:var(--ink);display:flex;align-items:center;gap:9px}
+  .roadlists li .dot{width:10px;height:10px;flex:0 0 10px;border-radius:50%}
+  .roadlists .done .dot{background:var(--green)}
+  .roadlists .up .dot{background:var(--orange)}
+  .roadlists li .when{color:var(--soft);font-weight:400}
+  .pasthead{margin:20px 0 0;font-size:11px;font-weight:700;letter-spacing:.08em;color:var(--soft)}
+  .road .races{margin-top:8px}
 
   /* testimonial (reviews) */
   .quote{font-size:22px;font-weight:600;color:var(--ink);line-height:1.4;letter-spacing:-.01em;margin:0 0 14px}
@@ -402,7 +422,7 @@
             <li>THE JOURNEY · <b>MY BACKGROUND</b></li>
             <li>THE OFFICE · <b>MY DAY JOB</b></li>
             <li>THE WORKSHOP · <b>WHAT I'VE BUILT</b></li>
-            <li>TRAINING GROUNDS · <b>MY 2026 IN RACES</b></li>
+            <li>TRAINING GROUNDS · <b>ROAD TO LONDON</b></li>
             <li>REVIEWS · <b>WORDS FROM MY TEAM</b></li>
             <li>SAVE POINT · <b>HOW TO REACH ME</b></li>
           </ul>
@@ -445,18 +465,22 @@
           <h2 class="qtitle" id="t-training"><span class="qtag">TRAINING GROUNDS</span> Fitness</h2>
           <p class="lead">I'm properly into my fitness now. I wasn't always. As I've got older I've found that staying fit and doing hard things spills over into everything else; it keeps reminding me I'm more capable than I think.</p>
           <p class="lead">Football 2-3 times a week, and running that crept up on me over the last few years. Just bought a bike too, so an Ironman's only a matter of time.</p>
-          <p class="lead">Here's my 2026, checkpoint by checkpoint:</p>
-          <!-- Year tracker: JS sets the fill live; the ticks below are generated from race dates. -->
-          <div class="xp">
-            <div class="xplabel"><span>2026 RACE CALENDAR</span><span><span id="yrPct">61</span>% THROUGH</span></div>
-            <div class="yeartrack" aria-hidden="true">
-              <div class="yearfill" id="yearFill" style="width:61%"></div>
-              <!-- gen:race-ticks · from data/profile.json — run `node bin/gen.mjs`; do not hand-edit -->
-              <span class="cp done" style="left:31.8%"></span><!-- London Marathon, 26 Apr -->
-              <span class="cp done" style="left:41.1%"></span><!-- Girona Ultra, 30 May -->
-              <span class="cp done" style="left:79.7%"></span><!-- Blickling Half Marathon, 18 Oct -->
-              <!-- /gen -->
+          <p class="lead">Next up: London Marathon, 24 April 2027. Here's the road there, run by run.</p>
+          <!-- Road to London: the script below draws every run against today's date, from the data in gen:road. -->
+          <div class="road">
+            <div class="xplabel"><span>ROAD TO LONDON</span><span><span id="roadDays">—</span> DAYS TO GO</span></div>
+            <div class="roadchart" id="roadChart" role="img" aria-label="Every training run to the London Marathon: the runs done in green, the runs still to come in orange"></div>
+            <div class="months" id="roadMonths" aria-hidden="true"></div>
+            <div class="roadstats">
+              <div><b id="roadRuns">—</b>RUNS DONE</div>
+              <div><b id="roadKm">—</b>RUN SO FAR</div>
+              <div><b id="roadLeft">—</b>STILL TO GO</div>
             </div>
+            <div class="roadlists">
+              <div><h3>LATEST</h3><ul id="roadLatest"></ul></div>
+              <div><h3>NEXT UP</h3><ul id="roadNext"></ul></div>
+            </div>
+            <h3 class="pasthead">2026, DONE</h3>
             <ul class="races">
               <!-- gen:race-list · from data/profile.json — run `node bin/gen.mjs`; do not hand-edit -->
               <li class="done"><span class="dot"></span> LONDON MARATHON <span class="when">· 26 APR</span></li>
@@ -464,6 +488,9 @@
               <li class="done"><span class="dot"></span> BLICKLING HALF MARATHON <span class="when">· 18 OCT</span></li>
               <!-- /gen -->
             </ul>
+            <!-- gen:road · from data/road-to-london.json — written each evening by bin/road-daily.sh; do not hand-edit -->
+            <script type="application/json" id="roadData">{"start":"2026-11-09","race":"2027-04-24","planned":[{"date":"2026-11-09","name":"7km Easy Run","km":7},{"date":"2026-11-21","name":"14km Long Run","km":14},{"date":"2026-11-23","name":"8km Easy Run","km":8},{"date":"2026-11-28","name":"15km Block Long Run","km":15},{"date":"2026-11-30","name":"Over and Unders 1km","km":5.5},{"date":"2026-12-05","name":"9km Long Run","km":9},{"date":"2026-12-07","name":"400m Repeats","km":9},{"date":"2026-12-12","name":"16km Hotspot Long Run","km":16},{"date":"2026-12-14","name":"Progressive Run","km":9},{"date":"2026-12-19","name":"17km Long Run","km":17},{"date":"2026-12-21","name":"8km Easy Run","km":8},{"date":"2026-12-26","name":"18km Block Long Run","km":18},{"date":"2026-12-28","name":"5km Time Trial","km":6},{"date":"2027-01-02","name":"10km Long Run","km":10},{"date":"2027-01-04","name":"On Off Ks","km":9},{"date":"2027-01-09","name":"19km Hotspot Long Run","km":19},{"date":"2027-01-11","name":"Pyramid Intervals","km":10.8},{"date":"2027-01-16","name":"20km Long Run","km":20},{"date":"2027-01-18","name":"10km Easy Run","km":10},{"date":"2027-01-23","name":"Half Marathon Progressive Long Run","km":21.1},{"date":"2027-01-25","name":"Tempo 4km","km":7},{"date":"2027-01-30","name":"11km Long Run","km":11},{"date":"2027-02-01","name":"800m Repeats","km":10.2},{"date":"2027-02-06","name":"23km Race Practice Long Run","km":23},{"date":"2027-02-08","name":"Over and Unders 1km","km":11},{"date":"2027-02-13","name":"25km Long Run","km":25},{"date":"2027-02-15","name":"10km Easy Run","km":10},{"date":"2027-02-20","name":"27km Block Long Run","km":27},{"date":"2027-02-22","name":"Mile Repeats","km":7},{"date":"2027-02-27","name":"13km Long Run","km":13},{"date":"2027-03-01","name":"Progressive Run","km":11},{"date":"2027-03-06","name":"29km Progressive Long Run","km":29},{"date":"2027-03-08","name":"1km Repeats","km":11},{"date":"2027-03-13","name":"23km Long Run","km":23},{"date":"2027-03-15","name":"12km Easy Run","km":12},{"date":"2027-03-20","name":"31km Race Practice Long Run","km":31},{"date":"2027-03-22","name":"Tempo 2km Repeats","km":8},{"date":"2027-03-27","name":"15km Long Run","km":15},{"date":"2027-03-29","name":"800m Repeats","km":10.2},{"date":"2027-04-03","name":"33km Race Practice Long Run","km":33},{"date":"2027-04-05","name":"Tempo 5km","km":9},{"date":"2027-04-10","name":"Half Marathon Long Run","km":21.1},{"date":"2027-04-12","name":"10km Easy Run","km":10},{"date":"2027-04-17","name":"13km Block Long Run","km":13},{"date":"2027-04-19","name":"Taper Up & Overs","km":8},{"date":"2027-04-24","name":"Marathon Race","km":42.2}],"done":[{"date":"2026-11-14","km":10},{"date":"2026-11-16","km":7.4},{"date":"2026-11-18","km":6},{"date":"2026-11-22","km":12.1},{"date":"2026-11-25","km":6.2},{"date":"2026-11-28","km":7.2},{"date":"2026-12-01","km":11.4},{"date":"2026-12-03","km":5.2},{"date":"2026-12-05","km":10.2}]}</script>
+            <!-- /gen -->
           </div>
         </section>
 
@@ -560,13 +587,44 @@
   document.getElementById("yr").textContent = year;
   var yr2 = document.getElementById("yr2"); if(yr2) yr2.textContent = year;
 
-  // Year tracker: fill = % through the current year
+  // Road to London: bars by date, as tall as the run; done from Garmin, the rest from the plan.
   (function(){
-    var y = new Date().getFullYear();
-    var start = Date.UTC(y,0,1), end = Date.UTC(y+1,0,1), now = Date.now();
-    var pct = Math.round(Math.min(100, Math.max(0,(now-start)/(end-start)*100)));
-    document.getElementById("yearFill").style.width = pct + "%";
-    document.getElementById("yrPct").textContent = pct;
+    var el = document.getElementById("roadData"); if(!el) return;
+    var d = JSON.parse(el.textContent), day = 864e5;
+    var t = function(s){ return Date.parse(s + "T12:00:00Z"); };
+    var start = t(d.start) - 3*day, end = t(d.race) + 2*day, now = Date.now();
+    var at = function(s){ return ((t(s) - start) / (end - start) * 100).toFixed(2) + "%"; };
+    var chart = document.getElementById("roadChart"), max = 42.2;
+    var MON = ["JAN","FEB","MAR","APR","MAY","JUN","JUL","AUG","SEP","OCT","NOV","DEC"];
+    var nice = function(s){ var x = new Date(t(s)); return x.getUTCDate() + " " + MON[x.getUTCMonth()]; };
+    var esc = function(s){ return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); };
+    var along = function(ms){ return (Math.min(1, Math.max(0, (ms - start) / (end - start))) * 100).toFixed(2) + "%"; };
+    var bar = function(cls, date, km, label){
+      var b = document.createElement("span");
+      b.className = "bar " + cls; b.style.left = at(date); b.style.height = Math.max(6, km / max * 88) + "px";
+      b.title = nice(date) + " · " + label; chart.appendChild(b);
+    };
+    d.done.forEach(function(r){ bar("done", r.date, r.km, r.km.toFixed(1) + " km, done"); });
+    var ahead = d.planned.filter(function(r){ return t(r.date) >= now - day/2; });
+    ahead.forEach(function(r){ bar(r.date === d.race ? "race" : "up", r.date, r.km, r.name); });
+    var today = document.createElement("span"); today.className = "today"; today.style.left = along(now);
+    today.innerHTML = "<span>TODAY</span>"; chart.appendChild(today);
+    var flag = document.createElement("span"); flag.className = "flag"; flag.textContent = "42.2"; chart.appendChild(flag);
+    var months = document.getElementById("roadMonths");
+    var month = new Date(start);
+    month = new Date(Date.UTC(month.getUTCFullYear(), month.getUTCMonth() + 1, 1));   // the first whole month on the road
+    for(; month.getTime() < end; month.setUTCMonth(month.getUTCMonth() + 1)){
+      var label = document.createElement("span"); label.style.left = along(month.getTime());
+      label.textContent = MON[month.getUTCMonth()]; months.appendChild(label);
+    }
+    var km = d.done.reduce(function(a, r){ return a + r.km; }, 0);
+    document.getElementById("roadDays").textContent = Math.max(0, Math.ceil((t(d.race) - now) / day));
+    document.getElementById("roadRuns").textContent = d.done.length;
+    document.getElementById("roadKm").textContent = Math.round(km) + " km";
+    document.getElementById("roadLeft").textContent = ahead.length;
+    var item = function(cls, date, text){ return '<li class="' + cls + '"><span class="dot"></span> ' + esc(text) + ' <span class="when">· ' + nice(date) + '</span></li>'; };
+    document.getElementById("roadLatest").innerHTML = d.done.slice(-3).reverse().map(function(r){ return item("done", r.date, r.km.toFixed(1) + " KM"); }).join("");
+    document.getElementById("roadNext").innerHTML = ahead.slice(0, 3).map(function(r){ return item("up", r.date, r.name.toUpperCase() + (/km/i.test(r.name) ? "" : " · " + r.km + " KM")); }).join("");
   })();
 
   // Gated contacts: the base64 payloads come from data/profile.json via the buttons' data-enc,

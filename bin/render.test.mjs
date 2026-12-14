@@ -87,11 +87,19 @@ test("a race that has been run is marked done; one still ahead is not", () => {
   )
 })
 
-test("each tick sits where its race falls in the year, and says which race it is", () => {
-  assert.equal(
-    Render.raceTicks([race("London Marathon", "2026-04-26")], "2026-08-27"),
-    `<span class="cp done" style="left:31.8%"></span><!-- London Marathon, 26 Apr -->`,
-  )
+test("the road is handed to the page's script whole, and cannot close the script early", () => {
+  const road = /** @type {import("./road.mjs").RoadData} */ ({
+    start: "2026-11-09",
+    race: "2027-04-24",
+    planned: [{ date: "2027-04-24", name: "Marathon </script> Race", km: 42.2 }],
+    done: [],
+  })
+
+  const region = Render.roadData(road)
+
+  assert.match(region, /^<script type="application\/json" id="roadData">/)
+  assert.equal(region.match(/<\/script>/g)?.length, 1)
+  assert.deepEqual(JSON.parse(region.replace(/^<script[^>]*>/, "").replace(/<\/script>$/, "")), road)
 })
 
 test("a save-point row names the destination and says what it is", () => {

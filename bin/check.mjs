@@ -6,6 +6,7 @@ import { basename } from "node:path"
 import { Homes } from "./home.mjs"
 import { Pdf } from "./pdf.mjs"
 import { Profile } from "./profile.mjs"
+import { Road } from "./road.mjs"
 import { Splice } from "./splice.mjs"
 import { Surfaces } from "./surfaces.mjs"
 
@@ -35,7 +36,7 @@ const firstDifference = (expected, actual) => {
 }
 
 const profile = Profile.load()
-const surfaces = Surfaces.render(profile, TODAY)
+const surfaces = Surfaces.render(profile, TODAY, Road.load())
 const { present } = Surfaces.locate(surfaces)
 
 /** @type {string[]} */
