@@ -18,5 +18,5 @@ test("throws rather than guessing when no role is open", () => {
 })
 
 test("throws rather than picking one when two roles are open", () => {
-  assert.throws(() => Profile.currentRole({ roles: [role({}), role({ org: "Inkly" })] }), /AmbiguousCurrentRole/)
+  assert.throws(() => Profile.currentRole({ roles: [role({}), role({ org: "Lantern" })] }), /AmbiguousCurrentRole/)
 })

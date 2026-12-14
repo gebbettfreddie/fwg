@@ -5,22 +5,22 @@ import assert from "node:assert/strict"
 import { Render } from "./render.mjs"
 
 /** @type {import("./profile.mjs").Build} */
-const inkly = {
-  name: "Inkly",
+const live = {
+  name: "Lantern",
   start: "2026-08-01",
   end: null,
-  blurb: "One booking link for tattoo artists.",
+  blurb: "A reading light for night shifts.",
   metrics: [],
   cvBullets: [],
 }
 
 test("a live build reads as BUILDING and carries only its blurb", () => {
   assert.equal(
-    Render.builds([inkly]),
+    Render.builds([live]),
     [
       `<div class="b-row">`,
-      `  <div class="b-head"><span class="b-name">Inkly</span> <span class="badge">BUILDING</span></div>`,
-      `  <p class="lead">One booking link for tattoo artists.</p>`,
+      `  <div class="b-head"><span class="b-name">Lantern</span> <span class="badge">BUILDING</span></div>`,
+      `  <p class="lead">A reading light for night shifts.</p>`,
       `</div>`,
     ].join("\n"),
   )
@@ -28,7 +28,7 @@ test("a live build reads as BUILDING and carries only its blurb", () => {
 
 test("a finished build stamps its own wrap-up month and lists its metrics", () => {
   const annabel = {
-    ...inkly,
+    ...live,
     name: "Annabel AI",
     end: /** @type {import("./profile.mjs").IsoDate} */ ("2026-07-31"),
     blurb: "An AI receptionist for dentists.",
@@ -52,7 +52,7 @@ test("a finished build stamps its own wrap-up month and lists its metrics", () =
 })
 
 test("escapes text that would otherwise inject markup", () => {
-  assert.match(Render.builds([{ ...inkly, name: "Fish & Chips" }]), /Fish &amp; Chips/)
+  assert.match(Render.builds([{ ...live, name: "Fish & Chips" }]), /Fish &amp; Chips/)
 })
 
 test("the office line names the current role and links the employer", () => {

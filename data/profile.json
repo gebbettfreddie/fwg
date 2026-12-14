@@ -58,16 +58,6 @@
 
   "builds": [
     {
-      "name": "Inkly",
-      "start": "2026-11-01",
-      "end": null,
-      "blurb": "One booking link for tattoo artists: clients see the work, book a piece and pay the deposit up front, so the Instagram-DM admin and the no-shows both disappear.",
-      "metrics": [],
-      "cvBullets": [
-        "Built and launched inkly.club solo with Claude Code: booking and deposits for tattoo artists."
-      ]
-    },
-    {
       "name": "Annabel AI",
       "start": "2026-05-01",
       "end": "2026-07-31",
