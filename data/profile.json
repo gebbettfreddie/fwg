@@ -79,8 +79,7 @@
   "races": [
     { "name": "London Marathon",         "date": "2026-04-26" },
     { "name": "Girona Ultra",            "date": "2026-05-30" },
-    { "name": "Blickling Half Marathon", "date": "2026-10-18" },
-    { "name": "London Hyrox",            "date": "2026-12-02" }
+    { "name": "Blickling Half Marathon", "date": "2026-10-18" }
   ],
 
   "credentials": [
@@ -89,7 +88,7 @@
   ],
 
   "highlights": [
-    { "text": "London Marathon, first ultra and Hyrox, all in 2026" },
+    { "text": "London Marathon and my first ultra, both in 2026" },
     { "text": "Rebuilt a petrol RC car engine at 12" },
     { "text": "Captain, Holt Devs FC (2024)" },
     { "text": "Senior NCO, Army CCF at Gresham's" }

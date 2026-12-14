@@ -76,13 +76,13 @@ test("the office line names the current role and links the employer", () => {
 const race = (name, date) => ({ name, date: /** @type {import("./profile.mjs").IsoDate} */ (date) })
 
 test("a race that has been run is marked done; one still ahead is not", () => {
-  const races = [race("London Marathon", "2026-04-26"), race("London Hyrox", "2026-12-02")]
+  const races = [race("London Marathon", "2026-04-26"), race("Valencia Half", "2026-12-02")]
 
   assert.equal(
     Render.raceList(races, "2026-08-27"),
     [
       `<li class="done"><span class="dot"></span> LONDON MARATHON <span class="when">· 26 APR</span></li>`,
-      `<li class="up"><span class="dot"></span> LONDON HYROX <span class="when">· 2 DEC</span></li>`,
+      `<li class="up"><span class="dot"></span> VALENCIA HALF <span class="when">· 2 DEC</span></li>`,
     ].join("\n"),
   )
 })
