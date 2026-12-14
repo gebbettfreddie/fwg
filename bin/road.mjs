@@ -1,5 +1,6 @@
 // @ts-check
 import { readFileSync } from "node:fs"
+import { fileURLToPath } from "node:url"
 
 /**
  * The road to London, as `training-plan road` writes it to data/road-to-london.json. README →
@@ -54,7 +55,7 @@ export const Road = {
    * @returns {RoadData}
    * @throws {RoadInvalid}
    */
-  load(path = new URL("../data/road-to-london.json", import.meta.url).pathname) {
+  load(path = fileURLToPath(new URL("../data/road-to-london.json", import.meta.url))) {
     return Road.parse(JSON.parse(readFileSync(path, "utf8")))
   },
 

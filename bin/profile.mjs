@@ -1,5 +1,6 @@
 // @ts-check
 import { readFileSync } from "node:fs"
+import { fileURLToPath } from "node:url"
 
 /**
  * The one source of truth, read once at the I/O edge and validated there — so every renderer
@@ -99,7 +100,7 @@ export const Profile = {
    * @returns {ProfileData}
    * @throws {ProfileInvalid}
    */
-  load(path = new URL("../data/profile.json", import.meta.url).pathname) {
+  load(path = fileURLToPath(new URL("../data/profile.json", import.meta.url))) {
     const raw = JSON.parse(readFileSync(path, "utf8"))
 
     const roles = list(raw.roles, "roles").map((entry, i) => {
